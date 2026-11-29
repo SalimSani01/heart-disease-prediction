@@ -1,0 +1,30 @@
+# Handle line endings automatically for all files
+* text=auto
+
+# Python files — always LF (Linux servers, Streamlit Cloud)
+*.py    text eol=lf
+
+# Notebooks — always LF
+*.ipynb text eol=lf
+
+# Config & text files
+*.txt   text eol=lf
+*.md    text eol=lf
+*.yaml  text eol=lf
+*.yml   text eol=lf
+*.json  text eol=lf
+*.toml  text eol=lf
+*.cfg   text eol=lf
+
+# Windows batch files — keep CRLF
+*.bat   text eol=crlf
+*.cmd   text eol=crlf
+
+# Binary files — no conversion
+*.pkl   binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+*.csv   text eol=lf
