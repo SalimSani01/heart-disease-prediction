@@ -12,6 +12,10 @@ import plotly.express as px
 import joblib
 import streamlit as st
 
+import sklearn
+import streamlit as st
+
+st.write("Scikit-learn version:", sklearn.__version__)
 # ── Resolve model paths (works locally AND on Streamlit Cloud) ─
 BASE_DIR    = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODEL_PATH  = os.path.join(BASE_DIR, "model", "heart_model.pkl")
