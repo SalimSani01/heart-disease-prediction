@@ -101,7 +101,7 @@ The web application is built with **Streamlit** and provides:
 - ℹ️ **Feature Guide tab** — clinical explanation of every input
 
 ### How to Use the App
-1. Open the [live app](https://heart-disease-predictor-salim.streamlit.app)
+1. Open the [live app] (https://heart-disease-prediction-scientist.streamlit.app/)
 2. Enter patient details in the **left sidebar** (age, sex, blood pressure, etc.)
 3. Click **"🔍 Analyse Risk"**
 4. View the prediction, risk gauge, and personalised recommendations
@@ -111,7 +111,7 @@ The web application is built with **Streamlit** and provides:
 ## 🚀 Deployment
 
 **Platform:** Streamlit Cloud (free tier)
-**Live URL:** [https://heart-disease-predictor-salim.streamlit.app](https://heart-disease-predictor-salim.streamlit.app)
+**Live URL:** (https://heart-disease-prediction-scientist.streamlit.app/)
 **Python Version:** 3.11
 
 ---
