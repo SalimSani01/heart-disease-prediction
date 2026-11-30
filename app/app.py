@@ -196,10 +196,54 @@ div[data-testid="stSidebar"] .stButton > button:hover {
 # ══════════════════════════════════════════════════════════════
 #  LOAD MODEL  (cached so it only loads once per session)
 # ══════════════════════════════════════════════════════════════
-@st.cache_resource(show_spinner="Loading AI model...")
+@st.cache_resource(show_spinner="⚙️ Preparing AI model — first load only (~5 sec)...")
 def load_model():
-    model  = joblib.load(MODEL_PATH)
-    scaler = joblib.load(SCALER_PATH)
+    """
+    Load pre-saved model if available AND version-compatible.
+    Otherwise train fresh from heart.csv — guarantees compatibility
+    with whatever scikit-learn version is installed on this platform.
+    """
+    import pandas as pd
+    from sklearn.preprocessing import StandardScaler
+    from sklearn.ensemble import RandomForestClassifier
+    from sklearn.model_selection import train_test_split
+
+    # ── Try loading the saved pickle first (fast path) ────────
+    try:
+        if os.path.exists(MODEL_PATH) and os.path.exists(SCALER_PATH):
+            model  = joblib.load(MODEL_PATH)
+            scaler = joblib.load(SCALER_PATH)
+            return model, scaler
+    except Exception:
+        pass  # Version mismatch — fall through to train from scratch
+
+    # ── Train fresh from dataset (always version-compatible) ──
+    data_path = os.path.join(BASE_DIR, "data", "heart.csv")
+    if not os.path.exists(data_path):
+        raise FileNotFoundError(
+            "heart.csv not found in data/ folder. "
+            "Please add it to your repository."
+        )
+
+    df      = pd.read_csv(data_path)
+    X       = df.drop("target", axis=1)
+    y       = df["target"]
+
+    X_train, _, y_train, _ = train_test_split(
+        X, y, test_size=0.2, random_state=42, stratify=y
+    )
+
+    scaler        = StandardScaler()
+    X_train_scaled = scaler.fit_transform(X_train)
+
+    model = RandomForestClassifier(
+        n_estimators=100,
+        max_depth=10,
+        min_samples_split=5,
+        random_state=42,
+    )
+    model.fit(X_train_scaled, y_train)
+
     return model, scaler
 
 
