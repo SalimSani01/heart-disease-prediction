@@ -1,6 +1,6 @@
 # ❤️ Heart Disease Risk Predictor — CardioScan AI
 
-> **Live App:** [https://heart-disease-predictor-salim.streamlit.app](https://heart-disease-predictor-salim.streamlit.app)
+> **Live App:** [https://heart-disease-predictor-salim.streamlit.app] https://heart-disease-prediction-scientist.streamlit.app/
 
 ---
 
