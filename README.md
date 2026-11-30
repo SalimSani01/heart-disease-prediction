@@ -7,7 +7,7 @@ Cardiovascular disease is the #1 cause of death globally (~17.9M deaths/year). T
 
 ## Dataset
 - **Source:** [UCI Heart Disease Dataset (Kaggle)](https://www.kaggle.com/datasets/johnsmith88/heart-disease-dataset)
-- **Records:** 303 patients
+- **Records:** 1025 patients
 - **Features:** 13 clinical attributes (age, blood pressure, cholesterol, ECG results, etc.)
 - **Target:** 1 = heart disease, 0 = no disease
 
